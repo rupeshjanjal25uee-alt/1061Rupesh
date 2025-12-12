@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rupesh P. Janjal | Electrical Engineering</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root{
+      --primary-blue:#1e40af;
+      --secondary-blue:#3b82f6;
+      --accent-blue:#60a5fa;
+      --dark-bg:#0f172a;
+      --light-bg:#f8fafc;
+      --card-bg:#fff;
+      --text-dark:#0f172a;
+      --text-light:#64748b;
+      --border-color:#e6eef9;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--light-bg);color:var(--text-dark);line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+
+    /* Header */
+    .header{position:sticky;top:0;z-index:999;background:linear-gradient(135deg,var(--dark-bg),#1e3a8a);color:#fff}
+    .nav-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .nav-links{display:flex;gap:20px;list-style:none}
+    .nav-links a{color:rgba(226,232,240,0.95);text-decoration:none;padding:8px;border-radius:6px}
+    .nav-links a.active{box-shadow:inset 0 -2px 0 var(--accent-blue);color:#fff}
+    .mobile-btn{display:none;background:none;border:0;color:#fff;font-size:1.25rem;padding:8px;cursor:pointer}
+
+    /* Mobile overlay */
+    .mobile-overlay{display:none;position:fixed;inset:0;background:rgba(2,6,23,0.96);z-index:1500;padding:56px 16px;overflow:auto}
+    .mobile-overlay.open{display:block}
+
+    /* Hero (Home) */
+    .hero{background:linear-gradient(rgba(15,23,42,0.9),rgba(15,23,42,0.85)),url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=1600') center/cover no-repeat;color:#fff;padding:72px 0;text-align:center}
+    .profile-wrap{width:220px;height:220px;border-radius:50%;border:4px solid var(--accent-blue);margin:20px auto 12px;overflow:hidden;position:relative;background:#334155;display:flex;align-items:center;justify-content:center}
+    .profile-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    /* NEW: contact below profile */
+    .hero-contact{margin-top:6px;text-align:center;color:#e6eef8;display:flex;flex-direction:column;gap:6px;align-items:center;font-weight:600}
+    .hero-contact .phone, .hero-contact .email{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:8px;color:#e6eef8;font-size:0.95rem;display:flex;align-items:center;gap:8px}
+
+    /* Sections */
+    .section{padding:60px 0}
+    .section-title{text-align:center;font-size:1.5rem;font-weight:700;margin-bottom:8px}
+    .section-sub{max-width:760px;margin:0 auto;color:var(--text-light);text-align:center}
+
+    /* About / Expertise */
+    .about-grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+    .expertise-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .card{background:var(--card-bg);padding:16px;border-radius:10px;border:1px solid var(--border-color);box-shadow:0 1px 2px rgba(0,0,0,0.05);color:var(--text-dark)}
+
+    @media (max-width:900px){
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .mobile-btn{display:block}
+      .profile-wrap{width:180px;height:180px;margin-top:12px}
+    }
+
+    /* Timeline / Projects / Contact */
+    .timeline{max-width:880px;margin:0 auto;position:relative;padding-left:28px}
+    .timeline::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:3px;background:var(--secondary-blue)}
+    .timeline-item{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+    .year{width:72px;text-align:center;background:var(--secondary-blue);color:#fff;padding:8px;border-radius:8px;font-weight:700}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .project-image{height:140px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:2rem;background:linear-gradient(135deg,#667eea,#764ba2)}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .contact-icon{width:56px;height:56px;border-radius:10px;background:rgba(59,130,246,0.08);display:flex;align-items:center;justify-content:center}
+    .form-control{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);font-size:0.95rem}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--secondary-blue);color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+
+    .footer{background:#0a1128;color:#94a3b8;padding:28px 0}
+    .footer .links{display:flex;gap:12px;list-style:none}
+
+    .toast{position:fixed;right:16px;bottom:16px;background:#0b1220;color:#e6f6ff;padding:10px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(16,24,40,0.06);opacity:0;transform:translateY(8px);transition:all .28s cubic-bezier(.4,0,.2,1);pointer-events:none}
+    .toast.show{opacity:1;transform:none;pointer-events:auto}
+
+    .focus-exit {position:fixed;left:14px;bottom:14px;z-index:2200;background:rgba(10,12,20,0.92);color:#e6f6ff;padding:8px 12px;border-radius:10px;font-weight:700;display:none;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(16,24,40,0.06);border:1px solid rgba(255,255,255,0.04);}
+    .focus-exit.show { display:flex; }
+    .section.focused { padding-top:46px; padding-bottom:46px; }
+
+    /* Folder card small styles */
+    .folder{cursor:pointer;transition:transform .12s ease;border:1px solid rgba(0,0,0,0.04)}
+    .folder:focus{outline:3px solid rgba(59,130,246,0.18)}
+    .folder:hover{transform:translateY(-4px)}
+    .file-list a{font-weight:600}
+  </style>
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="container nav-row" role="navigation" aria-label="Main navigation">
+      <div class="logo"><i class="fas fa-bolt icon" aria-hidden="true"></i><span>Rupesh Janjal</span></div>
+
+      <nav style="display:flex;align-items:center;gap:18px">
+        <ul class="nav-links" id="desktopNav">
+          <li><a href="#home" class="nav-item">Home</a></li>
+          <li><a href="#about" class="nav-item">About</a></li>
+          <li><a href="#education" class="nav-item">Education</a></li>
+          <li><a href="#projects" class="nav-item">Projects</a></li>
+          <li><a href="#contact" class="nav-item">Contact</a></li>
+        </ul>
+
+        <div class="header-controls">
+          <button class="mobile-btn" id="openMobile" aria-label="Open menu" aria-controls="mobileMenu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-overlay" id="mobileMenu" aria-hidden="true">
+    <div class="container" style="color:#fff">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <div style="font-weight:700;display:flex;gap:8px;align-items:center"><i class="fas fa-bolt" style="color:var(--accent-blue)"></i><span>Rupesh Janjal</span></div>
+        <button class="mobile-btn" id="closeMobile" aria-label="Close menu"><i class="fas fa-times" aria-hidden="true"></i></button>
+      </div>
+
+      <nav id="mobileNav" role="menu" style="display:flex;flex-direction:column;gap:14px">
+        <a href="#home" role="menuitem">Home</a>
+        <a href="#about" role="menuitem">About</a>
+        <a href="#education" role="menuitem">Education</a>
+        <a href="#projects" role="menuitem">Projects</a>
+        <a href="#contact" role="menuitem">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero (Home) - ONLY profile photo + mobile & email below -->
+    <section id="home" class="hero" tabindex="-1" aria-label="Home">
+      <div class="container">
+        <div class="profile-wrap" id="profileWrap" aria-label="Profile photo" tabindex="0">
+          <!-- Place rupesh.jpg in the same folder as index.html -->
+          <img src="./rupesh.jpg" alt="Profile photo" id="profileImage" loading="lazy">
+        </div>
+
+        <!-- ADDED: only mobile no and email shown below profile photo -->
+        <div class="hero-contact" aria-hidden="false">
+          <div class="phone"><i class="fas fa-phone" aria-hidden="true"></i> +91 94218 20368</div>
+          <div class="email"><i class="fas fa-envelope" aria-hidden="true"></i> rupeshjanjal141@gmail.com</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section" aria-label="About">
+      <div class="container">
+        <div class="section-title">Professional Profile</div>
+        <div class="section-sub">Electrical engineering enthusiast with focus on practical applications and innovative solutions</div>
+
+        <div class="about-grid" style="margin-top:18px">
+          <div>
+            <p>As a dedicated Electrical Engineering student, I have developed a strong foundation in circuit theory, automation systems, and power electronics. My approach combines theoretical knowledge with practical application.</p>
+            <p>I specialize in hands-on project development, from initial design through implementation and testing. This practical experience has equipped me with problem-solving skills and technical expertise applicable to real-world engineering challenges.</p>
+            <p>My career objective is to contribute to innovative projects in automation and embedded systems, leveraging my technical skills to develop efficient, sustainable electrical solutions.</p>
+          </div>
+
+          <div>
+            <div class="expertise-grid">
+              <div class="card">
+                <div style="font-size:1.2rem;color:var(--secondary-blue)"><i class="fas fa-microchip"></i></div>
+                <div style="font-weight:700;margin-top:8px">Circuit Design</div>
+                <div style="margin-top:6px">PCB design, schematic capture, circuit simulation and practical implementation.</div>
+              </div>
+              <div class="card">
+                <div style="font-size:1.2rem;color:var(--secondary-blue)"><i class="fas fa-robot"></i></div>
+                <div style="font-weight:700;margin-top:8px">Automation Systems</div>
+                <div style="margin-top:6px">PLC programming, control systems design and implementation.</div>
+              </div>
+              <div class="card">
+                <div style="font-size:1.2rem;color:var(--secondary-blue)"><i class="fas fa-bolt"></i></div>
+                <div style="font-weight:700;margin-top:8px">Power Electronics</div>
+                <div style="margin-top:6px">Power systems analysis, electrical machines, renewable systems.</div>
+              </div>
+              <div class="card">
+                <div style="font-size:1.2rem;color:var(--secondary-blue)"><i class="fas fa-code"></i></div>
+                <div style="font-weight:700;margin-top:8px">Embedded Systems</div>
+                <div style="margin-top:6px">Microcontroller programming, Arduino, sensor integration and IoT.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section" aria-label="Education">
+      <div class="container">
+        <div class="section-title">Academic Journey</div>
+        <div class="section-sub">My educational background and academic achievements</div>
+
+        <div class="timeline" style="margin-top:18px">
+          <div class="timeline-item">
+            <div class="year">2023-2025</div>
+            <div class="card" style="flex:1">
+              <h3 style="margin-bottom:6px">Higher Secondary Certificate (HSC)</h3>
+              <div style="color:var(--secondary-blue)">Shiveshwar Secondary and Higher Secondary College</div>
+              <p>State Board | Science Stream (Physics, Chemistry, Mathematics)</p>
+              <div style="display:inline-block;background:#dbeafe;color:var(--primary-blue);padding:6px 10px;border-radius:999px;font-weight:700">78.50%</div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="year">2023</div>
+            <div class="card" style="flex:1">
+              <h3 style="margin-bottom:6px">Secondary School Certificate (SSC)</h3>
+              <div style="color:var(--secondary-blue)">Super Thirty School</div>
+              <p>State Board | Science and Mathematics</p>
+              <div style="display:inline-block;background:#dbeafe;color:var(--primary-blue);padding:6px 10px;border-radius:999px;font-weight:700">86.80%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects (folders) -->
+    <section id="projects" class="section" aria-label="Projects">
+      <div class="container">
+        <div class="section-title">Technical Projects</div>
+        <div class="section-sub">Hands-on projects demonstrating practical application of engineering principles</div>
+
+        <div class="projects-grid" style="margin-top:18px">
+          <!-- Folder 1 -->
+          <article class="card folder" role="button" tabindex="0" aria-expanded="false" data-folder="folder1">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.25rem">
+                <i class="fas fa-folder-open" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 style="margin:0">Personal Website Files</h3>
+                <div style="color:var(--text-light);margin-top:6px">HTML + CSS files for my basic site</div>
+              </div>
+            </div>
+
+            <!-- Hidden file list -->
+            <ul class="file-list" id="folder1" hidden style="margin-top:12px;list-style:none;padding-left:0">
+              <li style="margin-bottom:8px">
+                <a href="./Rupesh.html" target="_blank" rel="noopener" class="btn" style="background:transparent;color:var(--primary-blue);border:1px solid var(--border-color);padding:6px 10px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:8px">
+                  <i class="fas fa-file-code" aria-hidden="true"></i> Rupesh.html
+                </a>
+                <small style="margin-left:8px;color:var(--text-light)">(main HTML)</small>
+              </li>
+
+              <li>
+                <a href="./Rupesh css.html" target="_blank" rel="noopener" class="btn" style="background:transparent;color:var(--primary-blue);border:1px solid var(--border-color);padding:6px 10px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:8px">
+                  <i class="fas fa-file-lines" aria-hidden="true"></i> Rupesh css.html
+                </a>
+                <small style="margin-left:8px;color:var(--text-light)">(styling file)</small>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Folder 2 -->
+          <article class="card folder" role="button" tabindex="0" aria-expanded="false" data-folder="folder2">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#f97316,#f59e0b);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.25rem">
+                <i class="fas fa-folder" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 style="margin:0">Project Documents</h3>
+                <div style="color:var(--text-light);margin-top:6px">Reports, diagrams, and notes</div>
+              </div>
+            </div>
+
+            <ul class="file-list" id="folder2" hidden style="margin-top:12px;list-style:none;padding-left:0">
+              <li style="margin-bottom:8px">
+                <a href="./project-report.pdf" target="_blank" rel="noopener" class="btn" style="background:transparent;color:var(--primary-blue);border:1px solid var(--border-color);padding:6px 10px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:8px">
+                  <i class="fas fa-file-pdf" aria-hidden="true"></i> project-report.pdf
+                </a>
+                <small style="margin-left:8px;color:var(--text-light)">(if you add this file)</small>
+              </li>
+
+              <li>
+                <a href="./circuit-diagram.png" target="_blank" rel="noopener" class="btn" style="background:transparent;color:var(--primary-blue);border:1px solid var(--border-color);padding:6px 10px;border-radius:8px;text-decoration:none;display:inline-flex;align-items:center;gap:8px">
+                  <i class="fas fa-image" aria-hidden="true"></i> circuit-diagram.png
+                </a>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section" aria-label="Contact">
+      <div class="container">
+        <div class="section-title">Get In Touch</div>
+        <div class="section-sub">Interested in collaboration or have opportunities? Let's connect</div>
+
+        <div class="contact-grid" style="margin-top:18px">
+          <div>
+            <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div><h4>Location</h4><div>Maharashtra, India</div></div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <div><h4>Phone</h4><div>+91 94218 20368</div></div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div><h4>Email</h4><div>rupeshjanjal141@gmail.com</div></div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="card" novalidate>
+            <div style="margin-bottom:8px"><input id="name" class="form-control" placeholder="Your Name" required></div>
+            <div style="margin-bottom:8px"><input id="email" type="email" class="form-control" placeholder="Your Email" required></div>
+            <div style="margin-bottom:8px"><input id="subject" class="form-control" placeholder="Subject" required></div>
+            <div style="margin-bottom:8px"><textarea id="message" class="form-control" placeholder="Your Message" rows="5" required></textarea></div>
+            <div><button type="submit" class="btn">Send Message <i class="fas fa-paper-plane" style="margin-left:8px"></i></button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div style="display:flex;align-items:center;gap:8px"><i class="fas fa-bolt" style="color:var(--accent-blue)"></i><strong>Rupesh Janjal</strong></div>
+      <ul class="links" style="display:flex;gap:12px"><li><a href="#home" style="color:inherit;text-decoration:none">Home</a></li><li><a href="#about" style="color:inherit;text-decoration:none">About</a></li></ul>
+    </div>
+    <div style="text-align:center;color:#9aa7c7;padding-top:12px">&copy; 2024 Rupesh Pavan Janjal. All rights reserved.</div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Focus-exit button (appears in focus-mode) -->
+  <button id="focusExit" class="focus-exit" aria-hidden="true" title="Show all sections (exit single-section view)">
+    <i class="fas fa-angle-left" aria-hidden="true"></i>
+    Show all sections
+  </button>
+
+  <script>
+    /* Helpers */
+    const $ = (sel, ctx=document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+    /* Mobile menu */
+    const openMobile = $('#openMobile');
+    const closeMobile = $('#closeMobile');
+    const mobileMenu = $('#mobileMenu');
+
+    function showMobile(){ mobileMenu.classList.add('open'); mobileMenu.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+    function hideMobile(){ mobileMenu.classList.remove('open'); mobileMenu.setAttribute('aria-hidden','true'); document.body.style.overflow=''; openMobile?.focus(); }
+
+    openMobile?.addEventListener('click', showMobile);
+    closeMobile?.addEventListener('click', hideMobile);
+    mobileMenu?.addEventListener('click', (e)=>{ if(e.target===mobileMenu) hideMobile(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && mobileMenu.classList.contains('open')) hideMobile(); });
+
+    /* Focus / single-section mode */
+    const sections = $$('main section[id]');
+    const focusExitBtn = $('#focusExit');
+
+    function saveDisplays(){ sections.forEach(s=> s.dataset.display = s.style.display || ''); }
+    function restoreDisplays(){
+      sections.forEach(s=>{ s.style.display = s.dataset.display || ''; s.classList.remove('focused'); });
+      document.documentElement.style.overflow = ''; focusExitBtn.classList.remove('show'); focusExitBtn.setAttribute('aria-hidden','true');
+    }
+
+    function focusSectionById(id){
+      const target = document.getElementById(id);
+      if(!target) return;
+      saveDisplays();
+      sections.forEach(s => {
+        if(s.id === id){ s.style.display = ''; s.classList.add('focused'); } else { s.style.display = 'none'; s.classList.remove('focused'); }
+      });
+      setTimeout(()=> target.scrollIntoView({behavior:'smooth', block:'start'}), 50);
+      focusExitBtn.classList.add('show'); focusExitBtn.setAttribute('aria-hidden','false');
+    }
+
+    // Click handlers for desktop nav
+    $$('.nav-item').forEach(link => {
+      link.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = link.getAttribute('href').replace('#','');
+        focusSectionById(id);
+        // highlight active
+        $$('.nav-links a').forEach(a=>a.classList.remove('active'));
+        link.classList.add('active');
+        if(mobileMenu.classList.contains('open')) hideMobile();
+      });
+    });
+
+    // Mobile nav items inside mobile overlay
+    $$('#mobileNav a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').replace('#','');
+        focusSectionById(id);
+        hideMobile();
+      });
+    });
+
+    // Exit focus (Show all)
+    focusExitBtn.addEventListener('click', restoreDisplays);
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape' && focusExitBtn.classList.contains('show')) restoreDisplays();
+    });
+
+    /* Contact form toast (simulated) */
+    const toast = $('#toast');
+    function showToast(text, duration=2500){ toast.textContent = text; toast.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(()=>toast.classList.remove('show'), duration); }
+
+    const form = $('#contactForm');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = (document.getElementById('name')||{}).value?.trim();
+      const email = (document.getElementById('email')||{}).value?.trim();
+      const subject = (document.getElementById('subject')||{}).value?.trim();
+      const message = (document.getElementById('message')||{}).value?.trim();
+      if(!name||!email||!subject||!message){ showToast('कृपया सर्व फील्ड भरा.'); return; }
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailRe.test(email)){ showToast('कृपया वैध ईमेल टाका.'); return; }
+      showToast('Thank you '+name+'! Your message has been received.');
+      form.reset();
+    });
+
+    /* Highlight on scroll (if user scrolls normally) */
+    function highlightOnScroll(){
+      let current = sections[0]?.id || '';
+      const offset = window.innerHeight * 0.25;
+      sections.forEach(s => { const rect = s.getBoundingClientRect(); if(rect.top <= offset) current = s.id; });
+      $$('.nav-links a, #mobileNav a').forEach(link => {
+        const h = link.getAttribute('href')?.replace('#','');
+        if(!h) return;
+        if(h === current) link.classList.add('active'); else link.classList.remove('active');
+      });
+    }
+    window.addEventListener('scroll', highlightOnScroll, {passive:true});
+    document.addEventListener('DOMContentLoaded', highlightOnScroll, {once:true});
+
+    /* Folder toggle behavior */
+    document.querySelectorAll('.folder').forEach(f => {
+      const folderId = f.dataset.folder;
+      const list = document.getElementById(folderId);
+      function toggle(e){
+        const isOpen = f.getAttribute('aria-expanded') === 'true';
+        if(isOpen){ f.setAttribute('aria-expanded','false'); list.hidden = true; }
+        else { f.setAttribute('aria-expanded','true'); list.hidden = false; list.querySelector('a')?.focus(); }
+      }
+      f.addEventListener('click', toggle);
+      f.addEventListener('keydown', (ev)=>{
+        if(ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); }
+        if(ev.key === 'Escape'){ f.setAttribute('aria-expanded','false'); list.hidden = true; }
+      });
+    });
+  </script>
+</body>
+</html>
